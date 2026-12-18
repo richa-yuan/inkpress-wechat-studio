@@ -1,0 +1,2909 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>墨境 InkPress — 高质感微信公众号排版工作室</title>
+  <style>
+    :root {
+      --bg-app: #F5F4F0;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F9F8F5;
+      --bg-hover: #F0EFEA;
+      --border: rgba(15, 23, 42, 0.08);
+      --border-strong: rgba(15, 23, 42, 0.14);
+      --text-primary: #141619;
+      --text-secondary: #5A606A;
+      --text-muted: #8C929C;
+      --brand: #18181B;
+      --brand-accent: #C84B31;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 30px -10px rgba(15, 23, 42, 0.09), 0 2px 8px -2px rgba(15, 23, 42, 0.04);
+      --shadow-phone: 0 24px 60px -15px rgba(15, 23, 42, 0.18), 0 0 0 1px rgba(15, 23, 42, 0.06);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-ui: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      --font-mono: "JetBrains Mono", "SF Mono", Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-app);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 14px;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(15, 23, 42, 0.14);
+      border-radius: 99px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(15, 23, 42, 0.25);
+    }
+
+    /* App Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      overflow: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      height: 56px;
+      flex-shrink: 0;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      gap: 12px;
+      z-index: 30;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      user-select: none;
+    }
+
+    .brand-seal {
+      width: 30px;
+      height: 30px;
+      border-radius: 9px;
+      background: linear-gradient(145deg, #1E1F24 0%, #343740 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #F6F4EE;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18), inset 0 1px 0 rgba(255,255,255,0.16);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .brand-name {
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+    }
+
+    .brand-sub {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .divider-v {
+      width: 1px;
+      height: 20px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .doc-stats {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 99px;
+      white-space: nowrap;
+    }
+
+    .doc-stats span b {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .topbar-center {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .segmented {
+      display: inline-flex;
+      background: var(--bg-app);
+      padding: 3px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      gap: 2px;
+    }
+
+    .seg-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-ui);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 5px 10px;
+      border-radius: 7px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .seg-btn:hover {
+      color: var(--text-primary);
+    }
+
+    .seg-btn.active {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
+      font-weight: 600;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: var(--font-ui);
+      font-size: 12.5px;
+      font-weight: 500;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+      border-color: rgba(15, 23, 42, 0.22);
+    }
+
+    .btn:active {
+      transform: translateY(0.5px);
+    }
+
+    .btn-ghost {
+      border-color: transparent;
+      background: transparent;
+      color: var(--text-secondary);
+    }
+
+    .btn-ghost:hover {
+      background: var(--bg-hover);
+      border-color: transparent;
+      color: var(--text-primary);
+    }
+
+    .btn-primary {
+      background: #18181B;
+      color: #FFFFFF;
+      border-color: #18181B;
+      font-weight: 600;
+      padding: 0 15px;
+      box-shadow: 0 2px 8px rgba(24, 24, 27, 0.2);
+    }
+
+    .btn-primary:hover {
+      background: #2C2C32;
+      border-color: #2C2C32;
+      color: #FFFFFF;
+    }
+
+    .btn-icon {
+      width: 34px;
+      padding: 0;
+    }
+
+    /* Mobile pane switcher (hidden on desktop) */
+    .mobile-tabs {
+      display: none;
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 6px 12px;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    /* Main 3-Column Studio Grid */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: minmax(320px, 1fr) minmax(410px, 1.12fr) 316px;
+      min-height: 0;
+      overflow: hidden;
+    }
+
+    /* Pane Base */
+    .pane {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+      overflow: hidden;
+    }
+
+    /* Left Pane: Editor */
+    .pane-editor {
+      background: var(--bg-surface);
+      border-right: 1px solid var(--border);
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg-subtle);
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tool-group {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-wrap: wrap;
+    }
+
+    .tool-btn {
+      height: 28px;
+      min-width: 28px;
+      padding: 0 7px;
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.14s ease;
+      font-family: var(--font-ui);
+    }
+
+    .tool-btn:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--text-primary);
+    }
+
+    .tool-btn.accent-pill {
+      background: rgba(200, 75, 49, 0.09);
+      color: #B43D25;
+      padding: 0 9px;
+    }
+
+    .tool-btn.accent-pill:hover {
+      background: rgba(200, 75, 49, 0.16);
+    }
+
+    .tool-btn.magic-pill {
+      background: linear-gradient(135deg, #18181B 0%, #32353E 100%);
+      color: #FFFFFF;
+      padding: 0 11px;
+      box-shadow: 0 2px 6px rgba(24, 24, 27, 0.18);
+    }
+
+    .tool-btn.magic-pill:hover {
+      background: linear-gradient(135deg, #27272C 0%, #3E424D 100%);
+      color: #FFFFFF;
+    }
+
+    .tool-btn:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .paste-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      cursor: pointer;
+      user-select: none;
+      padding: 3px 7px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.04);
+    }
+
+    .paste-toggle input {
+      accent-color: #18181B;
+      cursor: pointer;
+    }
+
+    .tool-sep {
+      width: 1px;
+      height: 15px;
+      background: var(--border-strong);
+      margin: 0 4px;
+    }
+
+    .meta-bar {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 8px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      background: #FFFFFF;
+    }
+
+    .meta-input {
+      border: 1px solid transparent;
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-primary);
+      outline: none;
+      transition: all 0.15s ease;
+      width: 100%;
+    }
+
+    .meta-input:focus {
+      background: #FFFFFF;
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px rgba(24, 24, 27, 0.05);
+    }
+
+    .meta-input.title-input {
+      font-weight: 600;
+    }
+
+    .editor-wrap {
+      flex: 1;
+      position: relative;
+      display: flex;
+      min-height: 0;
+    }
+
+    #mdEditor {
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      resize: none;
+      padding: 18px 20px 60px 20px;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.8;
+      color: #1F242D;
+      background: #FFFFFF;
+      tab-size: 2;
+    }
+
+    #mdEditor::placeholder {
+      color: var(--text-muted);
+    }
+
+    .editor-footer {
+      height: 34px;
+      flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      background: var(--bg-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .sample-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mini-link {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 11.5px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 5px;
+      font-family: var(--font-ui);
+    }
+
+    .mini-link:hover {
+      background: rgba(15, 23, 42, 0.06);
+      color: var(--text-primary);
+    }
+
+    /* Center Pane: Live Preview Stage */
+    .pane-preview {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(200, 75, 49, 0.045), transparent 36%),
+        radial-gradient(circle at 82% 88%, rgba(37, 99, 235, 0.04), transparent 36%),
+        var(--bg-app);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preview-stage {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px 20px 44px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .device-frame {
+      width: 390px;
+      max-width: 100%;
+      background: #FFFFFF;
+      border-radius: 34px;
+      box-shadow: var(--shadow-phone);
+      border: 8px solid #1C1D21;
+      overflow: hidden;
+      transition: width 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-radius 0.28s ease, border-width 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+
+    .device-frame.wide-mode {
+      width: 677px;
+      border-radius: 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow-md);
+    }
+
+    .device-frame.dark-sim {
+      background: #191919;
+    }
+
+    .wx-statusbar {
+      height: 36px;
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 600;
+      color: #111;
+      background: inherit;
+      user-select: none;
+    }
+
+    .device-frame.wide-mode .wx-statusbar {
+      display: none;
+    }
+
+    .device-frame.dark-sim .wx-statusbar,
+    .device-frame.dark-sim .wx-navbar {
+      color: #E5E5E5;
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    .wx-navbar {
+      height: 42px;
+      padding: 0 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+      font-size: 14px;
+      font-weight: 600;
+      color: #191919;
+      background: inherit;
+      user-select: none;
+    }
+
+    .wx-article-head {
+      padding: 20px 20px 8px;
+    }
+
+    .device-frame.wide-mode .wx-article-head {
+      padding: 30px 36px 10px;
+    }
+
+    .wx-article-title {
+      font-size: 21px;
+      font-weight: 700;
+      line-height: 1.38;
+      color: #191919;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+
+    .device-frame.dark-sim .wx-article-title {
+      color: #F0F0F0;
+    }
+
+    .wx-article-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      color: #8C8C8C;
+      flex-wrap: wrap;
+    }
+
+    .wx-article-author {
+      color: #576B95;
+      font-weight: 500;
+    }
+
+    .wx-preview-body {
+      padding: 10px 20px 36px;
+      min-height: 420px;
+      word-break: break-word;
+      overflow-wrap: break-word;
+    }
+
+    .device-frame.wide-mode .wx-preview-body {
+      padding: 14px 36px 48px;
+    }
+
+    .device-frame.dark-sim .wx-preview-body {
+      filter: invert(0.9) hue-rotate(180deg);
+    }
+    .device-frame.dark-sim .wx-preview-body img,
+    .device-frame.dark-sim .wx-preview-body pre {
+      filter: invert(1) hue-rotate(180deg);
+    }
+
+    /* Right Pane: Design Inspector */
+    .pane-inspector {
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 14px 16px 32px;
+    }
+
+    .insp-section {
+      margin-bottom: 20px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .insp-section:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .insp-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .insp-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+
+    .insp-badge {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Theme Grid */
+    .theme-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .theme-card {
+      border: 1.5px solid var(--border);
+      background: var(--bg-subtle);
+      border-radius: 10px;
+      padding: 9px 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.16s ease;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      font-family: var(--font-ui);
+    }
+
+    .theme-card:hover {
+      border-color: var(--border-strong);
+      background: #FFFFFF;
+      transform: translateY(-1px);
+    }
+
+    .theme-card.active {
+      border-color: #18181B;
+      background: #FFFFFF;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    }
+
+    .theme-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .theme-dots {
+      display: flex;
+      gap: 4px;
+    }
+
+    .theme-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.08);
+    }
+
+    .theme-name {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .theme-desc {
+      font-size: 10.5px;
+      color: var(--text-muted);
+      line-height: 1.25;
+    }
+
+    /* Color Swatches */
+    .swatch-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .swatch-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid #FFFFFF;
+      box-shadow: 0 0 0 1px rgba(15, 23, 42, 0.15);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+    }
+
+    .swatch-btn:hover {
+      transform: scale(1.12);
+    }
+
+    .swatch-btn.active {
+      box-shadow: 0 0 0 2px #18181B;
+      transform: scale(1.1);
+    }
+
+    .color-picker-wrap {
+      position: relative;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 1px solid var(--border-strong);
+      background: conic-gradient(#ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ef4444);
+      cursor: pointer;
+    }
+
+    .color-picker-wrap input {
+      opacity: 0;
+      width: 100%;
+      height: 100%;
+      cursor: pointer;
+    }
+
+    /* H2 Style Grid */
+    .h2-style-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .chip-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border-radius: 8px;
+      padding: 7px 6px;
+      font-size: 11.5px;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.14s ease;
+      font-family: var(--font-ui);
+    }
+
+    .chip-btn:hover {
+      background: #FFFFFF;
+      color: var(--text-primary);
+    }
+
+    .chip-btn.active {
+      background: #18181B;
+      color: #FFFFFF;
+      border-color: #18181B;
+      font-weight: 600;
+    }
+
+    /* Sliders & Controls */
+    .control-row {
+      margin-bottom: 12px;
+    }
+
+    .control-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .control-label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
+    }
+
+    .control-val {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-primary);
+      background: var(--bg-app);
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: #18181B;
+      height: 4px;
+      cursor: pointer;
+    }
+
+    .toggle-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .toggle-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .switch {
+      position: relative;
+      width: 34px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider-pill {
+      position: absolute;
+      inset: 0;
+      background: #D4D6DC;
+      border-radius: 99px;
+      transition: 0.18s ease;
+    }
+
+    .slider-pill::before {
+      content: "";
+      position: absolute;
+      width: 15px;
+      height: 15px;
+      left: 2px;
+      top: 2px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.18);
+      transition: 0.18s ease;
+    }
+
+    .switch input:checked + .slider-pill {
+      background: #18181B;
+    }
+
+    .switch input:checked + .slider-pill::before {
+      transform: translateX(15px);
+    }
+
+    .insp-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-subtle);
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 12px;
+      font-family: var(--font-ui);
+      color: var(--text-primary);
+      outline: none;
+      margin-top: 6px;
+    }
+
+    .insp-input:focus {
+      background: #FFFFFF;
+      border-color: #18181B;
+    }
+
+    /* Component Library Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.36);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 560px;
+      max-width: 100%;
+      max-height: 82vh;
+      background: #FFFFFF;
+      border-radius: 16px;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-head {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .modal-head h3 {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .snippet-card {
+      border: 1px solid var(--border-strong);
+      border-radius: 11px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s ease;
+      font-family: var(--font-ui);
+    }
+
+    .snippet-card:hover {
+      background: #FFFFFF;
+      border-color: #18181B;
+      transform: translateY(-1px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .snippet-title {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .snippet-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    /* Export Dropdown */
+    .dropdown-wrap {
+      position: relative;
+    }
+
+    .dropdown-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      right: 0;
+      width: 196px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.14);
+      padding: 5px;
+      display: none;
+      z-index: 50;
+    }
+
+    .dropdown-menu.open {
+      display: block;
+    }
+
+    .dropdown-item {
+      width: 100%;
+      border: none;
+      background: transparent;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 7px;
+      font-size: 12.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-ui);
+    }
+
+    .dropdown-item:hover {
+      background: var(--bg-hover);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #18181B;
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      max-width: 90vw;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive Adaptation */
+    @media (max-width: 1100px) {
+      .doc-stats, .divider-v {
+        display: none;
+      }
+      .mobile-tabs {
+        display: flex;
+      }
+      .workspace {
+        grid-template-columns: 1fr;
+      }
+      .pane {
+        display: none;
+      }
+      .pane.mobile-active {
+        display: flex;
+      }
+      .topbar-center {
+        display: none;
+      }
+      .modal-body {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .brand-sub {
+        display: none;
+      }
+      .btn-label-hide {
+        display: none;
+      }
+      .preview-stage {
+        padding: 12px 8px 32px;
+      }
+      .device-frame {
+        border-width: 4px;
+        border-radius: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Studio Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-logo">
+          <div class="brand-seal" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 6h16M4 12h10M4 18h14" />
+              <circle cx="19" cy="12" r="2.2" fill="#E06D53" stroke="none" />
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name">墨境 InkPress</span>
+            <span class="brand-sub">Editorial Studio</span>
+          </div>
+        </div>
+        <div class="divider-v"></div>
+        <div class="doc-stats" id="docStats">
+          <span><b id="statChars">0</b> 字</span>
+          <span>·</span>
+          <span>约 <b id="statRead">1</b> 分钟</span>
+        </div>
+      </div>
+
+      <div class="topbar-center">
+        <div class="segmented" role="group" aria-label="预览设备切换">
+          <button class="seg-btn active" id="btnViewPhone" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="2" width="12" height="20" rx="2.5"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+            手机预览
+          </button>
+          <button class="seg-btn" id="btnViewWide" type="button">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+            PC 宽屏
+          </button>
+        </div>
+        <button class="btn btn-ghost btn-icon" id="btnDarkSim" type="button" title="模拟微信深色模式">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="dropdown-wrap">
+          <button class="btn" id="btnExportMenu" type="button">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            <span class="btn-label-hide">导出</span>
+          </button>
+          <div class="dropdown-menu" id="exportDropdown">
+            <button class="dropdown-item" id="actCopyHtml" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+              复制纯 HTML 源码
+            </button>
+            <button class="dropdown-item" id="actDownloadHtml" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              下载排版 HTML 文件
+            </button>
+            <button class="dropdown-item" id="actDownloadMd" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+              下载 Markdown 原稿
+            </button>
+            <button class="dropdown-item" id="actUploadImage" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+              插入本地图片预览
+            </button>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnCopyWechat" type="button">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          复制到公众号
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Pane Switcher -->
+    <div class="mobile-tabs">
+      <div class="segmented" style="width: 100%; max-width: 360px;">
+        <button class="seg-btn active" style="flex:1; justify-content:center;" data-mobile-pane="editor" type="button">写作编辑</button>
+        <button class="seg-btn" style="flex:1; justify-content:center;" data-mobile-pane="preview" type="button">实时预览</button>
+        <button class="seg-btn" style="flex:1; justify-content:center;" data-mobile-pane="inspector" type="button">视觉设计</button>
+      </div>
+    </div>
+
+    <!-- Main 3-Column Workspace -->
+    <main class="workspace">
+      <!-- Left: Editor -->
+      <section class="pane pane-editor mobile-active" id="paneEditor">
+        <div class="editor-toolbar">
+          <div class="tool-group">
+            <button class="tool-btn" data-md="h1" title="一级标题" type="button">H1</button>
+            <button class="tool-btn" data-md="h2" title="二级标题" type="button">H2</button>
+            <button class="tool-btn" data-md="h3" title="三级标题" type="button">H3</button>
+            <div class="tool-sep"></div>
+            <button class="tool-btn" data-md="bold" title="加粗" type="button"><b>B</b></button>
+            <button class="tool-btn" data-md="italic" title="斜体" type="button"><i>I</i></button>
+            <button class="tool-btn" data-md="highlight" title="荧光强调" type="button">标记</button>
+            <button class="tool-btn" data-md="quote" title="引用块" type="button">引用</button>
+            <button class="tool-btn" data-md="code" title="代码块" type="button">&lt;/&gt;</button>
+            <button class="tool-btn" data-md="list" title="无序列表" type="button">列表</button>
+            <button class="tool-btn" data-md="table" title="表格" type="button">表格</button>
+            <button class="tool-btn" data-md="hr" title="分割线" type="button">分割线</button>
+          </div>
+          <div class="tool-group">
+            <button class="tool-btn accent-pill" id="btnOpenSnippets" type="button">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              排版组件
+            </button>
+            <button class="tool-btn magic-pill" id="btnAutoFormat" title="自动识别标题、导语、列表、金句与长段拆行，一键生成高质感排版" type="button">
+              ✨ 一键自动排版
+            </button>
+            <button class="tool-btn" id="btnUndoFormat" title="撤销上一次自动排版，还原原文" type="button" disabled>
+              撤销
+            </button>
+            <label class="paste-toggle" title="粘贴纯文本时自动触发智能排版">
+              <input type="checkbox" id="chkAutoOnPaste" checked />
+              <span>粘贴即排版</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="meta-bar">
+          <input class="meta-input title-input" id="articleTitle" type="text" value="好设计，是如何让人愿意读完一篇长文的？" placeholder="输入公众号文章标题..." />
+          <input class="meta-input" id="articleAuthor" type="text" value="墨境编辑部" placeholder="作者 / 账号名" />
+        </div>
+
+        <div class="editor-wrap">
+          <textarea id="mdEditor" spellcheck="false" placeholder="直接粘贴任意纯文本（微信/Word/备忘录/AI草稿），开启「粘贴即排版」或点「✨ 一键自动排版」瞬间成稿..."></textarea>
+        </div>
+
+        <div class="editor-footer">
+          <div class="sample-pills">
+            <span>范文：</span>
+            <button class="mini-link" data-sample="design" type="button">美学长文</button>
+            <button class="mini-link" data-sample="tech" type="button">AI 深度</button>
+            <button class="mini-link" data-sample="biz" type="button">商业洞察</button>
+            <button class="mini-link" data-sample="raw" type="button" style="color:#B43D25;font-weight:600;">试试纯文本</button>
+          </div>
+          <button class="mini-link" id="btnClearDoc" type="button">清空画布</button>
+        </div>
+      </section>
+
+      <!-- Center: Live WeChat Preview -->
+      <section class="pane pane-preview" id="panePreview">
+        <div class="preview-stage" id="previewStage">
+          <div class="device-frame" id="deviceFrame">
+            <div class="wx-statusbar">
+              <span>09:41</span>
+              <span style="display:flex;align-items:center;gap:5px;">
+                <svg width="14" height="11" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="7" width="3" height="5" rx="0.8"/><rect x="4.5" y="4.5" width="3" height="7.5" rx="0.8"/><rect x="9" y="2" width="3" height="10" rx="0.8"/><rect x="13.5" y="0" width="2.5" height="12" rx="0.8" opacity="0.35"/></svg>
+                <svg width="20" height="11" viewBox="0 0 24 12" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="1" y="1" width="19" height="10" rx="2.2"/><rect x="3" y="3" width="13" height="6" rx="1" fill="currentColor" stroke="none"/><path d="M22 4v4" stroke-linecap="round"/></svg>
+              </span>
+            </div>
+            <div class="wx-navbar">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+              <span id="navAccountName" style="font-size:14px;">墨境编辑部</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+            </div>
+            <div class="wx-article-head">
+              <div class="wx-article-title" id="previewTitle">好设计，是如何让人愿意读完一篇长文的？</div>
+              <div class="wx-article-meta">
+                <span class="wx-article-author" id="previewAuthor">墨境编辑部</span>
+                <span id="previewDate">今天</span>
+              </div>
+            </div>
+            <div class="wx-preview-body" id="wxRenderRoot"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right: Design Inspector -->
+      <aside class="pane pane-inspector" id="paneInspector">
+        <!-- Themes -->
+        <div class="insp-section">
+          <div class="insp-header">
+            <span class="insp-title">高定排版主题</span>
+            <span class="insp-badge">8 款刊物级 preset</span>
+          </div>
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+
+        <!-- Accent Color -->
+        <div class="insp-section">
+          <div class="insp-header">
+            <span class="insp-title">品牌主色调</span>
+            <span class="insp-badge" id="accentHexLabel">#C84B31</span>
+          </div>
+          <div class="swatch-row" id="swatchRow">
+            <!-- Populated by JS -->
+            <label class="color-picker-wrap" title="自定义品牌色">
+              <input type="color" id="customColorPicker" value="#C84B31" />
+            </label>
+          </div>
+        </div>
+
+        <!-- H2 Style -->
+        <div class="insp-section">
+          <div class="insp-header">
+            <span class="insp-title">二级标题装饰</span>
+          </div>
+          <div class="h2-style-grid" id="h2StyleGrid">
+            <button class="chip-btn active" data-h2="bookmark" type="button">竖线书签</button>
+            <button class="chip-btn" data-h2="capsule" type="button">编号胶囊</button>
+            <button class="chip-btn" data-h2="underline" type="button">微光底线</button>
+            <button class="chip-btn" data-h2="editorial" type="button">居中刊头</button>
+            <button class="chip-btn" data-h2="badge" type="button">色块徽章</button>
+            <button class="chip-btn" data-h2="minimal" type="button">极简大字</button>
+          </div>
+        </div>
+
+        <!-- Typography -->
+        <div class="insp-section">
+          <div class="insp-header">
+            <span class="insp-title">字体与呼吸感</span>
+          </div>
+
+          <div class="control-row">
+            <div class="control-label"><span>字体气质</span></div>
+            <div class="h2-style-grid" id="fontStyleGrid">
+              <button class="chip-btn active" data-font="sans" type="button">现代无衬线</button>
+              <button class="chip-btn" data-font="serif" type="button">人文衬线</button>
+              <button class="chip-btn" data-font="round" type="button">温润雅黑</button>
+            </div>
+          </div>
+
+          <div class="control-row">
+            <div class="control-label"><span>正文字号</span><span class="control-val" id="valFontSize">15px</span></div>
+            <input type="range" id="rngFontSize" min="14" max="17" step="1" value="15" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-label"><span>行高节奏</span><span class="control-val" id="valLineHeight">1.80</span></div>
+            <input type="range" id="rngLineHeight" min="1.55" max="2.1" step="0.05" value="1.8" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-label"><span>字间距</span><span class="control-val" id="valLetterSpacing">0.8px</span></div>
+            <input type="range" id="rngLetterSpacing" min="0" max="2" step="0.2" value="0.8" />
+          </div>
+
+          <div class="control-row">
+            <div class="control-label"><span>段落留白</span><span class="control-val" id="valParaGap">18px</span></div>
+            <input type="range" id="rngParaGap" min="12" max="28" step="2" value="18" />
+          </div>
+        </div>
+
+        <!-- Switches & Footer Card -->
+        <div class="insp-section">
+          <div class="insp-header">
+            <span class="insp-title">高级排版细节</span>
+          </div>
+          <div class="toggle-list">
+            <label class="toggle-item">
+              <span>段落两端对齐</span>
+              <span class="switch"><input type="checkbox" id="chkJustify" checked /><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span>首行缩进两字符</span>
+              <span class="switch"><input type="checkbox" id="chkIndent" /><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span>外链自动转文末脚注</span>
+              <span class="switch"><input type="checkbox" id="chkFootnotes" checked /><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span>图片圆角与质感微阴影</span>
+              <span class="switch"><input type="checkbox" id="chkImgStyle" checked /><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span>Mac 终端风格代码块</span>
+              <span class="switch"><input type="checkbox" id="chkMacCode" checked /><span class="slider-pill"></span></span>
+            </label>
+            <label class="toggle-item">
+              <span>附带文末品牌署名卡</span>
+              <span class="switch"><input type="checkbox" id="chkEndCard" checked /><span class="slider-pill"></span></span>
+            </label>
+          </div>
+          <input class="insp-input" id="endCardSlogan" type="text" value="如果这篇文章带给你一丝启发，欢迎点亮「在看」或转发给同频的朋友。" placeholder="自定义文末引导语..." />
+        </div>
+      </aside>
+    </main>
+  </div>
+
+  <!-- Hidden file input for local image upload -->
+  <input type="file" id="hiddenImageInput" accept="image/*" style="display:none;" />
+
+  <!-- Component Snippets Modal -->
+  <div class="modal-backdrop" id="snippetsModal" role="dialog" aria-modal="true" aria-labelledby="snippetsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="snippetsModalTitle">高颜值排版组件库（点击一键插入）</h3>
+        <button class="btn btn-ghost btn-icon" id="btnCloseSnippets" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body" id="snippetsGrid"></div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ========================
+         1. CURATED DESIGN THEMES
+         ======================== */
+      const THEMES = [
+        {
+          id: 'swiss',
+          name: '极简人文',
+          desc: '瑞士刊物 · 克制朱砂',
+          accent: '#C84B31',
+          text: '#2B2E33',
+          heading: '#141619',
+          muted: '#7B818C',
+          quoteBg: '#FAF8F5',
+          cardBg: '#FBF9F6',
+          codeBg: '#1E2028',
+          h2Style: 'bookmark',
+          font: 'sans'
+        },
+        {
+          id: 'song',
+          name: '松烟墨韵',
+          desc: '新中式 · 宋瓷青黛',
+          accent: '#2F5D62',
+          text: '#2F3230',
+          heading: '#1B2A2C',
+          muted: '#758280',
+          quoteBg: '#F4F8F7',
+          cardBg: '#F6F9F8',
+          codeBg: '#1A2426',
+          h2Style: 'editorial',
+          font: 'serif'
+        },
+        {
+          id: 'silicon',
+          name: '硅谷深度',
+          desc: 'AI 科技 · 极客钴蓝',
+          accent: '#2563EB',
+          text: '#262B35',
+          heading: '#0F172A',
+          muted: '#64748B',
+          quoteBg: '#F3F7FF',
+          cardBg: '#F8FAFC',
+          codeBg: '#0F172A',
+          h2Style: 'capsule',
+          font: 'sans'
+        },
+        {
+          id: 'kinfolk',
+          name: '莫兰迪刊',
+          desc: '生活方式 · 暖陶燕麦',
+          accent: '#9A6B52',
+          text: '#3A3532',
+          heading: '#231F1D',
+          muted: '#8E847E',
+          quoteBg: '#FAF6F2',
+          cardBg: '#FBF8F4',
+          codeBg: '#272321',
+          h2Style: 'underline',
+          font: 'serif'
+        },
+        {
+          id: 'brief',
+          name: '商业研报',
+          desc: '咨询投研 · 藏青鎏金',
+          accent: '#1E3A5F',
+          text: '#222831',
+          heading: '#0F223D',
+          muted: '#6E7A8A',
+          quoteBg: '#F4F6F9',
+          cardBg: '#F7F9FC',
+          codeBg: '#162032',
+          h2Style: 'badge',
+          font: 'sans'
+        },
+        {
+          id: 'botanical',
+          name: '翠微森系',
+          desc: '成长科普 · 深苔藓绿',
+          accent: '#2E6F40',
+          text: '#2B332D',
+          heading: '#162B1C',
+          muted: '#6D7E72',
+          quoteBg: '#F3F8F4',
+          cardBg: '#F6FAF7',
+          codeBg: '#18241C',
+          h2Style: 'bookmark',
+          font: 'round'
+        },
+        {
+          id: 'cyber',
+          name: '锋芒设计',
+          desc: '产品前沿 · 电光靛紫',
+          accent: '#6D28D9',
+          text: '#272532',
+          heading: '#161126',
+          muted: '#736D85',
+          quoteBg: '#F7F4FF',
+          cardBg: '#FAF8FF',
+          codeBg: '#161324',
+          h2Style: 'capsule',
+          font: 'sans'
+        },
+        {
+          id: 'espresso',
+          name: '焦糖暖刊',
+          desc: '人物专访 · 复古叙事',
+          accent: '#8B4513',
+          text: '#362E29',
+          heading: '#1F1814',
+          muted: '#8A7B72',
+          quoteBg: '#FBF7F2',
+          cardBg: '#FDF9F5',
+          codeBg: '#241D19',
+          h2Style: 'minimal',
+          font: 'serif'
+        }
+      ];
+
+      const SWATCHES = ['#C84B31', '#2563EB', '#2F5D62', '#1E3A5F', '#2E6F40', '#9A6B52', '#6D28D9', '#18181B'];
+
+      const FONT_STACKS = {
+        sans: '-apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif',
+        serif: '"Songti SC", "Noto Serif SC", "STSong", "SimSun", Georgia, "Times New Roman", serif',
+        round: '"PingFang SC", "HarmonyOS Sans SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'
+      };
+
+      /* ========================
+         2. SAMPLE ARTICLES
+         ======================== */
+      const SAMPLES = {
+        design: {
+          title: '好设计，是如何让人愿意读完一篇长文的？',
+          author: '墨境编辑部',
+          content: `:::lead
+在信息过载的移动端阅读里，决定读者停留三秒还是读完三千字的，往往不是文字本身，而是**第一眼的呼吸感与节奏感**。
+:::
+
+## 为什么「克制」比「花哨」更高级
+
+很多创作者在排版时容易陷入一个误区：标题要加三层边框，每句话都要换一种颜色，隔两行就要塞一张动图。结果整篇文章像一张贴满传单的电线杆，读者看两屏就产生视觉疲劳。
+
+真正有质感的刊物排版，遵循的是**减法原则**：
+
+- **色彩克制**：全文只保留 1 个主色 + 深浅中性灰，让重点自己跳出来
+- **留白充分**：段距大于行距，字距留出呼吸，让眼睛在滑屏时有停靠点
+- **层级分明**：标题、正文、引用、标注各司其职，扫读就能抓住全文骨架
+
+:::quote
+排版不是给文字穿上一身华丽的戏服，而是为思想打造一间光线柔和、安静通透的展厅。
+:::
+
+## 建立清晰的视觉节奏
+
+当我们阅读一篇 2500 字的深度长文时，大脑每隔 400 字就需要一次**节奏切换**。你可以灵活组合以下几种模块：
+
+### 1. 用提示卡片沉淀核心结论
+
+:::callout 排版黄金比例建议
+移动端正文推荐 **15px 字号 + 1.8 倍行高 + 0.8px 字间距**；每段尽量控制在 3~5 行以内，避免在手机屏幕上出现压迫感十足的「文字墙」。
+:::
+
+### 2. 用表格替代冗长的对比段落
+
+| 排版维度 | 普通堆砌式排版 | 刊物级质感排版 |
+| :--- | :--- | :--- |
+| 色彩数量 | 4~6 种高饱和色混用 | 1 种品牌主色 + 中性灰 |
+| 段落长度 | 动辄 8~12 行大段落 | 3~4 行短段，自然分段 |
+| 重点标注 | 整段标红加粗 | ==精准高亮关键词== |
+
+### 3. 用步骤轴梳理方法论
+
+:::timeline
+第一步：先写完初稿 | 专注内容逻辑，不要在写作中途纠结颜色和样式
+第二步：一键智能规范 | 自动补齐中英文空格、规整空行与标点节奏
+第三步：选择契合主题 | 根据文章调性匹配字体与主色，复制到公众号发布
+:::
+
+---
+
+你可以随时在右侧切换 **8 套高定主题**，也可以自由调整主色调、二级标题样式与字号行高。更多关于移动端排版与中文数字排印规范，可参考 [W3C 中文排版需求](https://www.w3.org/TR/clreq/)。`
+        },
+        tech: {
+          title: '2026 年，真正拉开差距的不是 Prompt，而是工作流架构',
+          author: '前沿观察室',
+          content: `:::lead
+过去两年，大家都在收集「提示词大全」；而今年真正把 AI 用出十倍杠杆的团队，早已把重心转向了 **上下文工程（Context Engineering）与自动化工作流**。
+:::
+
+## 从单次对话到系统化编排
+
+单纯依靠一句精巧的 Prompt，就像试图用一张便签纸指挥整支交响乐团。当任务进入真实生产环境，决定输出上限的往往是三个底层设计：
+
+1. **输入结构化**：把模糊的需求拆解为清晰的字段、约束与反例
+2. **工具闭环化**：让模型不仅能生成建议，还能直接校验、渲染与交付结果
+3. **记忆分层化**：区分长期偏好、项目上下文与单次任务的临时状态
+
+:::callout 核心洞察
+未来的个人超级个体，本质上是一个 ==由 1 名决策者 + N 个专职 Agent 组成的微型工作室==。
+:::
+
+## 一个极简的 Agent 路由范式
+
+下面是一段典型的任务编排伪代码，展示了如何在执行前完成意图路由与状态校验：
+
+\`\`\`javascript
+async function runEditorialPipeline(draft, styleConfig) {
+  const normalized = autoSpaceCJK(draft);
+  const ast = parseMarkdownBlocks(normalized);
+  const wechatHtml = renderInlineStyles(ast, styleConfig);
+  return {
+    wordCount: countWords(normalized),
+    html: wechatHtml
+  };
+}
+\`\`\`
+
+## 给内容创作者的三条落地建议
+
+- 把高频重复的排版、审校、摘要步骤固化成标准模板
+- 建立自己的**个人知识库与风格指南**，减少每次从零沟通的损耗
+- 保持对审美与事实的最终把关——工具放大效率，品味决定天花板
+
+参考延伸阅读：[Anthropic Engineering Blog](https://www.anthropic.com/engineering)。`
+        },
+        biz: {
+          title: '复盘 30 个增长案例后，我发现高端产品的定价都藏着同一个秘密',
+          author: '商业解构局',
+          content: `:::lead
+价格从来不只是成本加上利润的数学题，它是品牌向用户发出的**第一份价值信号**。
+:::
+
+## 为什么「性价比」正在变成最危险的陷阱
+
+在存量竞争时代，单纯靠降价换来的用户往往忠诚度最低。一旦竞争对手再便宜 10%，流量就会瞬间流失。
+
+反观那些穿越周期的品牌，它们都在做同一件事：**把竞争维度从「更便宜」转移到「不可替代的体验溢价」**。
+
+:::quote
+用户不是不愿意为高价买单，他们只是拒绝为「看不出区别的高价」买单。
+:::
+
+## 价值重构的四步模型
+
+| 阶段 | 传统打法 | 高溢价打法 |
+| :--- | :--- | :--- |
+| 产品定义 | 堆砌功能参数 | 聚焦 1 个极致的场景痛点 |
+| 视觉呈现 | 模板化套壳 | ==统一且克制的品牌美学== |
+| 交付体验 | 买完即结束 | 仪式感 + 持续复利的服务 |
+
+:::callout 操盘备忘
+如果你的产品无法在 5 秒内通过视觉与第一屏体验建立信任感，那么后续再精彩的文案转化率都会折半。
+:::
+
+---
+
+好的商业模式，一定是 **好产品 × 好审美 × 高复购** 的乘积。欢迎在评论区聊聊你最近印象最深的一次「心甘情愿为质感买单」的经历。`
+        },
+        raw: {
+          title: '未排版纯文本测试',
+          author: '墨境编辑部',
+          content: `普通人如何用AI建立自己的内容护城河
+
+过去一年很多人都在用AI写文章，但大家很快发现一个残酷的现实：千篇一律的AI味内容根本没人看，真正能留住读者的，是你的判断力与审美标准。
+
+一、先有观点，再让AI放大效率
+很多人打开工具第一件事就是让它随便写一篇，结果出来的全是正确的废话。正确的做法是先把你真实的案例、踩过的坑和核心结论列成3条提纲，再让AI帮你补齐结构与表达，这样写出来的文字才有温度和辨识度。写作的本质从来不是堆字数，而是帮读者节省思考时间。
+
+「工具决定你的下限，品味才决定你的上限。」
+
+二、建立属于自己的视觉识别系统
+读者刷公众号的速度比你想象中快得多，3秒内如果觉得版面杂乱就会直接划走。你可以从三个小细节开始优化：
+• 统一主色调：固定一个代表你账号气质的品牌色，不要每篇换一种风格
+• 控制段落呼吸：手机屏幕很窄，每段尽量不超过3句话，给眼睛留白
+• 善用卡片和列表：把结论放进提示框，把步骤拆成清单，让扫读也能看懂
+
+核心观点：内容同质化越严重，克制、干净、有杂志感的排版就越稀缺，它本身就是你的第一张名片。
+
+三、把好习惯变成固定工作流
+建议：把这篇纯文本直接点击上方「✨ 一键自动排版」，看看它如何自动识别标题、导语、金句、要点卡片与中英文空格。`
+        }
+      };
+
+      /* ========================
+         3. SNIPPET COMPONENTS
+         ======================== */
+      const SNIPPETS = [
+        {
+          icon: '✦',
+          title: '刊首导语卡片',
+          desc: '放在文章开头，用柔和底色快速提炼全文核心看点',
+          code: '\n:::lead\n在这里写一段 2~3 行的导语，用一句话点亮读者继续往下读的理由。\n:::\n'
+        },
+        {
+          icon: '❝',
+          title: '杂志金句引言',
+          desc: '大字号居中/强调引号排版，适合截取传播的高光金句',
+          code: '\n:::quote\n真正的好内容，自带安静而坚定的力量。\n:::\n'
+        },
+        {
+          icon: '◈',
+          title: '重点提示框 (Callout)',
+          desc: '带标题徽章的知识卡片，沉淀结论、避坑指南或数据亮点',
+          code: '\n:::callout 核心要点\n在这里输入需要读者重点记住的结论、建议或实操提醒。\n:::\n'
+        },
+        {
+          icon: '◉',
+          title: '步骤时间轴',
+          desc: '竖向节点连线布局，清晰呈现流程、复盘或方法论步骤',
+          code: '\n:::timeline\n阶段一：明确目标 | 锁定核心受众与唯一想传递的观点\n阶段二：结构写作 | 用清晰的小标题与案例支撑论点\n阶段三：质感排版 | 统一主色、留白与卡片节奏后发布\n:::\n'
+        },
+        {
+          icon: '▦',
+          title: '双栏对比表格',
+          desc: '圆角表头与柔和斑马纹，适合参数对比、方案优劣分析',
+          code: '\n| 对比维度 | 方案 A | 方案 B |\n| :--- | :--- | :--- |\n| 适用场景 | 快速启动 | 长期品牌沉淀 |\n| 核心优势 | 成本极低 | 质感与溢价高 |\n'
+        },
+        {
+          icon: '✧',
+          title: '精美过渡分割线',
+          desc: '替代单调直线，在章节切换处制造优雅的视觉停顿',
+          code: '\n---\n'
+        }
+      ];
+
+      /* ========================
+         4. APP STATE
+         ======================== */
+      const STORAGE_KEY = 'inkpress_wechat_studio_v1';
+
+      const state = {
+        themeId: 'swiss',
+        accent: '#C84B31',
+        h2Style: 'bookmark',
+        font: 'sans',
+        fontSize: 15,
+        lineHeight: 1.8,
+        letterSpacing: 0.8,
+        paraGap: 18,
+        justify: true,
+        indent: false,
+        footnotes: true,
+        imgStyle: true,
+        macCode: true,
+        endCard: true,
+        endCardSlogan: '如果这篇文章带给你一丝启发，欢迎点亮「在看」或转发给同频的朋友。',
+        title: SAMPLES.design.title,
+        author: SAMPLES.design.author,
+        markdown: SAMPLES.design.content,
+        wideMode: false,
+        darkSim: false,
+        autoOnPaste: true
+      };
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            Object.assign(state, parsed);
+          }
+        } catch (e) {
+          // Ignore storage errors in sandbox
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore storage errors in sandbox
+        }
+      }
+
+      /* ========================
+         5. COLOR UTILITIES
+         ======================== */
+      function hexToRgb(hex) {
+        const clean = (hex || '#C84B31').replace('#', '');
+        const full = clean.length === 3 ? clean.split('').map(c => c + c).join('') : clean;
+        const num = parseInt(full, 16);
+        if (isNaN(num)) return { r: 200, g: 75, b: 49 };
+        return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
+      }
+
+      function rgba(hex, alpha) {
+        const { r, g, b } = hexToRgb(hex);
+        return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      /* ========================
+         6. MARKDOWN -> WECHAT INLINE HTML COMPILER
+         ======================== */
+      function getTheme() {
+        return THEMES.find(t => t.id === state.themeId) || THEMES[0];
+      }
+
+      function renderInline(text, ctx) {
+        let s = escapeHtml(text);
+
+        // Inline code
+        s = s.replace(/`([^`]+)`/g, (_, code) => {
+          return `<code style="font-family:Menlo,Monaco,Consolas,monospace;font-size:0.88em;color:${ctx.accent};background:${rgba(ctx.accent, 0.09)};padding:2px 6px;border-radius:4px;margin:0 2px;">${code}</code>`;
+        });
+
+        // Images ![alt](url)
+        s = s.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, url) => {
+          const imgRadius = state.imgStyle ? '10px' : '0px';
+          const imgShadow = state.imgStyle ? '0 8px 24px rgba(15,23,42,0.09)' : 'none';
+          const caption = alt ? `<span style="display:block;text-align:center;font-size:12px;color:${ctx.muted};margin-top:8px;letter-spacing:0.4px;">▲ ${alt}</span>` : '';
+          return `<section style="margin:${state.paraGap + 4}px 0;text-align:center;"><img src="${url}" alt="${alt}" style="max-width:100%;height:auto;display:block;margin:0 auto;border-radius:${imgRadius};box-shadow:${imgShadow};" />${caption}</section>`;
+        });
+
+        // Links [label](url)
+        s = s.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (_, label, url) => {
+          if (state.footnotes) {
+            let idx = ctx.links.findIndex(l => l.url === url);
+            if (idx === -1) {
+              ctx.links.push({ label, url });
+              idx = ctx.links.length - 1;
+            }
+            return `<span style="color:${ctx.accent};border-bottom:1px solid ${rgba(ctx.accent, 0.45)};padding-bottom:1px;">${label}</span><sup style="color:${ctx.accent};font-size:11px;font-weight:700;margin-left:2px;">[${idx + 1}]</sup>`;
+          }
+          return `<a href="${url}" style="color:${ctx.accent};text-decoration:none;border-bottom:1px solid ${rgba(ctx.accent, 0.45)};">${label}</a>`;
+        });
+
+        // Highlight ==text==
+        s = s.replace(/==([^=]+)==/g, (_, txt) => {
+          return `<span style="background:linear-gradient(to bottom, transparent 52%, ${rgba(ctx.accent, 0.22)} 52%);padding:0 3px;color:${ctx.heading};font-weight:600;">${txt}</span>`;
+        });
+
+        // Bold **text**
+        s = s.replace(/\*\*([^*]+)\*\*/g, (_, txt) => {
+          return `<strong style="font-weight:700;color:${ctx.heading};">${txt}</strong>`;
+        });
+
+        // Italic *text*
+        s = s.replace(/\*([^*]+)\*/g, (_, txt) => {
+          return `<em style="font-style:italic;color:${ctx.text};">${txt}</em>`;
+        });
+
+        // Strikethrough ~~text~~
+        s = s.replace(/~~([^~]+)~~/g, (_, txt) => {
+          return `<del style="color:${ctx.muted};text-decoration:line-through;">${txt}</del>`;
+        });
+
+        return s;
+      }
+
+      function renderH2(text, index, ctx) {
+        const num = String(index).padStart(2, '0');
+        const content = renderInline(text, ctx);
+        const topGap = state.paraGap + 14;
+        const botGap = state.paraGap - 2;
+
+        switch (state.h2Style) {
+          case 'capsule':
+            return `<section style="margin:${topGap}px 0 ${botGap}px;display:flex;align-items:center;gap:10px;"><span style="display:inline-block;background:${ctx.accent};color:#FFFFFF;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;letter-spacing:0.6px;line-height:1.3;flex-shrink:0;">${num}</span><span style="font-size:${state.fontSize + 3}px;font-weight:700;color:${ctx.heading};line-height:1.4;letter-spacing:0.4px;">${content}</span></section>`;
+
+          case 'underline':
+            return `<section style="margin:${topGap}px 0 ${botGap}px;"><section style="display:inline-block;font-size:${state.fontSize + 3}px;font-weight:700;color:${ctx.heading};line-height:1.45;padding-bottom:6px;border-bottom:2.5px solid ${ctx.accent};letter-spacing:0.5px;">${content}</section></section>`;
+
+          case 'editorial':
+            return `<section style="margin:${topGap + 4}px 0 ${botGap + 2}px;text-align:center;"><section style="font-size:11px;letter-spacing:2.5px;color:${ctx.accent};font-weight:700;margin-bottom:4px;">SECTION ${num}</section><section style="font-size:${state.fontSize + 3}px;font-weight:700;color:${ctx.heading};line-height:1.4;letter-spacing:0.8px;">${content}</section><section style="width:28px;height:2px;background:${ctx.accent};margin:10px auto 0;border-radius:2px;"></section></section>`;
+
+          case 'badge':
+            return `<section style="margin:${topGap}px 0 ${botGap}px;background:${rgba(ctx.accent, 0.08)};border-left:4px solid ${ctx.accent};padding:9px 14px;border-radius:0 8px 8px 0;"><span style="font-size:${state.fontSize + 2}px;font-weight:700;color:${ctx.heading};line-height:1.4;letter-spacing:0.4px;">${content}</span></section>`;
+
+          case 'minimal':
+            return `<section style="margin:${topGap + 2}px 0 ${botGap}px;"><span style="font-size:${state.fontSize + 5}px;font-weight:800;color:${ctx.heading};line-height:1.35;letter-spacing:-0.2px;">${content}</span></section>`;
+
+          case 'bookmark':
+          default:
+            return `<section style="margin:${topGap}px 0 ${botGap}px;padding-left:12px;border-left:3.5px solid ${ctx.accent};"><span style="font-size:${state.fontSize + 3}px;font-weight:700;color:${ctx.heading};line-height:1.4;letter-spacing:0.4px;">${content}</span></section>`;
+        }
+      }
+
+      function compileToWeChatHtml(md) {
+        const theme = getTheme();
+        const accent = state.accent || theme.accent;
+        const fontFamily = FONT_STACKS[state.font] || FONT_STACKS.sans;
+        const textAlign = state.justify ? 'justify' : 'left';
+        const textIndent = state.indent ? '2em' : '0';
+
+        const ctx = {
+          accent,
+          text: theme.text,
+          heading: theme.heading,
+          muted: theme.muted,
+          quoteBg: theme.quoteBg,
+          cardBg: theme.cardBg,
+          codeBg: theme.codeBg,
+          links: [],
+          h2Count: 0
+        };
+
+        const lines = (md || '').replace(/\r\n/g, '\n').split('\n');
+        const out = [];
+        let i = 0;
+
+        while (i < lines.length) {
+          const line = lines[i];
+          const trimmed = line.trim();
+
+          // Empty line
+          if (!trimmed) {
+            i++;
+            continue;
+          }
+
+          // Custom Block: :::lead / :::quote / :::callout Title / :::timeline
+          const blockMatch = trimmed.match(/^:::(lead|quote|callout|timeline)(?:\s+(.*))?$/i);
+          if (blockMatch) {
+            const type = blockMatch[1].toLowerCase();
+            const blockTitle = (blockMatch[2] || '').trim();
+            const bodyLines = [];
+            i++;
+            while (i < lines.length && lines[i].trim() !== ':::') {
+              bodyLines.push(lines[i]);
+              i++;
+            }
+            if (i < lines.length && lines[i].trim() === ':::') i++;
+
+            if (type === 'lead') {
+              const inner = bodyLines.filter(l => l.trim()).map(l => `<p style="margin:0 0 6px;font-size:${state.fontSize - 0.5}px;line-height:${state.lineHeight};color:${ctx.text};letter-spacing:${state.letterSpacing}px;">${renderInline(l.trim(), ctx)}</p>`).join('');
+              out.push(`<section style="margin:0 0 ${state.paraGap + 6}px;padding:16px 18px;background:${ctx.cardBg};border-radius:10px;border:1px solid ${rgba(accent, 0.16)};"><section style="font-size:11px;font-weight:700;letter-spacing:1.8px;color:${accent};margin-bottom:8px;">导语 · ABSTRACT</section>${inner}</section>`);
+            } else if (type === 'quote') {
+              const inner = bodyLines.filter(l => l.trim()).map(l => renderInline(l.trim(), ctx)).join('<br/>');
+              out.push(`<section style="margin:${state.paraGap + 8}px 0;padding:22px 20px;background:${rgba(accent, 0.05)};border-radius:12px;text-align:center;"><section style="font-size:28px;line-height:1;color:${rgba(accent, 0.45)};font-family:Georgia,serif;margin-bottom:6px;">“</section><p style="margin:0;font-size:${state.fontSize + 1}px;font-weight:600;line-height:1.75;color:${ctx.heading};letter-spacing:${state.letterSpacing + 0.3}px;">${inner}</p></section>`);
+            } else if (type === 'callout') {
+              const titleText = blockTitle || '重点提示';
+              const inner = bodyLines.filter(l => l.trim()).map(l => `<p style="margin:0 0 6px;font-size:${state.fontSize - 0.5}px;line-height:${state.lineHeight};color:${ctx.text};letter-spacing:${state.letterSpacing}px;">${renderInline(l.trim(), ctx)}</p>`).join('');
+              out.push(`<section style="margin:${state.paraGap + 4}px 0;padding:15px 16px;background:${ctx.quoteBg};border-left:3.5px solid ${accent};border-radius:0 10px 10px 0;"><section style="font-size:13px;font-weight:700;color:${accent};margin-bottom:7px;letter-spacing:0.4px;">✦ ${escapeHtml(titleText)}</section>${inner}</section>`);
+            } else if (type === 'timeline') {
+              const steps = bodyLines.filter(l => l.trim()).map((l, idx, arr) => {
+                const parts = l.split('|');
+                const stepHead = (parts[0] || '').trim();
+                const stepDesc = (parts.slice(1).join('|') || '').trim();
+                const isLast = idx === arr.length - 1;
+                return `<section style="display:flex;align-items:flex-start;gap:12px;padding-bottom:${isLast ? '0' : '14px'};border-left:${isLast ? 'none' : `1.5px dashed ${rgba(accent, 0.35)}`};margin-left:5px;padding-left:16px;position:relative;"><section style="width:10px;height:10px;border-radius:50%;background:${accent};margin-left:-21.5px;margin-top:6px;flex-shrink:0;"></section><section style="flex:1;"><section style="font-size:${state.fontSize}px;font-weight:700;color:${ctx.heading};margin-bottom:3px;">${renderInline(stepHead, ctx)}</section>${stepDesc ? `<section style="font-size:${state.fontSize - 1}px;color:${ctx.muted};line-height:1.65;">${renderInline(stepDesc, ctx)}</section>` : ''}</section></section>`;
+              }).join('');
+              out.push(`<section style="margin:${state.paraGap + 4}px 0;padding:16px 16px 16px 18px;background:${ctx.cardBg};border-radius:10px;border:1px solid ${rgba(accent, 0.12)};">${steps}</section>`);
+            }
+            continue;
+          }
+
+          // Fenced code block
+          if (trimmed.startsWith('```')) {
+            const lang = trimmed.slice(3).trim() || 'code';
+            const codeLines = [];
+            i++;
+            while (i < lines.length && !lines[i].trim().startsWith('```')) {
+              codeLines.push(lines[i]);
+              i++;
+            }
+            if (i < lines.length) i++;
+            const codeHtml = escapeHtml(codeLines.join('\n'));
+            if (state.macCode) {
+              out.push(`<section style="margin:${state.paraGap + 4}px 0;border-radius:10px;overflow:hidden;background:${ctx.codeBg};box-shadow:0 8px 20px rgba(15,23,42,0.12);"><section style="padding:9px 14px;background:rgba(255,255,255,0.05);display:flex;align-items:center;justify-content:space-between;"><span style="display:inline-flex;gap:6px;"><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FF5F56;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#FFBD2E;"></span><span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#27C93F;"></span></span><span style="font-size:11px;color:rgba(255,255,255,0.45);font-family:Menlo,Consolas,monospace;text-transform:uppercase;">${escapeHtml(lang)}</span></section><pre style="margin:0;padding:14px 16px;overflow-x:auto;font-family:Menlo,Monaco,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#E6EDF3;white-space:pre;"><code>${codeHtml}</code></pre></section>`);
+            } else {
+              out.push(`<section style="margin:${state.paraGap + 4}px 0;border-radius:8px;background:#F6F7F9;border:1px solid #E5E7EB;padding:14px 16px;overflow-x:auto;"><pre style="margin:0;font-family:Menlo,Monaco,Consolas,monospace;font-size:12.5px;line-height:1.65;color:#1F2937;white-space:pre;"><code>${codeHtml}</code></pre></section>`);
+            }
+            continue;
+          }
+
+          // Horizontal rule
+          if (/^(-{3,}|\*{3,}|_{3,})$/.test(trimmed)) {
+            out.push(`<section style="margin:${state.paraGap + 12}px 0;text-align:center;line-height:1;"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${rgba(accent, 0.35)};margin:0 6px;"></span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${accent};margin:0 6px;"></span><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${rgba(accent, 0.35)};margin:0 6px;"></span></section>`);
+            i++;
+            continue;
+          }
+
+          // Headings
+          const hMatch = trimmed.match(/^(#{1,3})\s+(.*)$/);
+          if (hMatch) {
+            const level = hMatch[1].length;
+            const hText = hMatch[2].trim();
+            if (level === 1) {
+              out.push(`<section style="margin:${state.paraGap + 16}px 0 ${state.paraGap}px;text-align:center;"><span style="font-size:${state.fontSize + 6}px;font-weight:800;color:${ctx.heading};line-height:1.38;letter-spacing:0.6px;">${renderInline(hText, ctx)}</span></section>`);
+            } else if (level === 2) {
+              ctx.h2Count++;
+              out.push(renderH2(hText, ctx.h2Count, ctx));
+            } else {
+              out.push(`<section style="margin:${state.paraGap + 8}px 0 ${state.paraGap - 6}px;font-size:${state.fontSize + 1}px;font-weight:700;color:${ctx.heading};line-height:1.45;display:flex;align-items:center;gap:7px;"><span style="display:inline-block;width:6px;height:6px;border-radius:2px;background:${accent};flex-shrink:0;"></span><span>${renderInline(hText, ctx)}</span></section>`);
+            }
+            i++;
+            continue;
+          }
+
+          // Blockquote
+          if (trimmed.startsWith('>')) {
+            const qLines = [];
+            while (i < lines.length && lines[i].trim().startsWith('>')) {
+              qLines.push(lines[i].trim().replace(/^>\s?/, ''));
+              i++;
+            }
+            const qHtml = qLines.map(l => `<p style="margin:0 0 6px;font-size:${state.fontSize - 0.5}px;line-height:${state.lineHeight};color:${ctx.muted};letter-spacing:${state.letterSpacing}px;">${renderInline(l, ctx)}</p>`).join('');
+            out.push(`<blockquote style="margin:${state.paraGap}px 0;padding:12px 16px;background:${ctx.quoteBg};border-left:3px solid ${rgba(accent, 0.7)};border-radius:0 8px 8px 0;">${qHtml}</blockquote>`);
+            continue;
+          }
+
+          // Markdown Table
+          if (trimmed.includes('|') && i + 1 < lines.length && /^\s*\|?[\s:-]+\|[\s|:-]*$/.test(lines[i + 1])) {
+            const parseRow = r => r.trim().replace(/^\|/, '').replace(/\|$/, '').split('|').map(c => c.trim());
+            const headers = parseRow(lines[i]);
+            i += 2;
+            const rows = [];
+            while (i < lines.length && lines[i].trim().includes('|') && lines[i].trim() !== '') {
+              rows.push(parseRow(lines[i]));
+              i++;
+            }
+            const ths = headers.map(h => `<th style="padding:10px 10px;text-align:left;font-size:13px;font-weight:700;color:${ctx.heading};background:${rgba(accent, 0.09)};border-bottom:1.5px solid ${rgba(accent, 0.25)};">${renderInline(h, ctx)}</th>`).join('');
+            const trs = rows.map((r, rIdx) => {
+              const bg = rIdx % 2 === 1 ? ctx.cardBg : '#FFFFFF';
+              const tds = headers.map((_, cIdx) => `<td style="padding:9px 10px;font-size:13px;line-height:1.55;color:${ctx.text};background:${bg};border-bottom:1px solid rgba(15,23,42,0.06);">${renderInline(r[cIdx] || '', ctx)}</td>`).join('');
+              return `<tr>${tds}</tr>`;
+            }).join('');
+            out.push(`<section style="margin:${state.paraGap + 2}px 0;overflow-x:auto;border-radius:9px;border:1px solid rgba(15,23,42,0.08);"><table style="width:100%;border-collapse:collapse;border-spacing:0;"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></section>`);
+            continue;
+          }
+
+          // Unordered list
+          if (/^[-*+]\s+/.test(trimmed)) {
+            const items = [];
+            while (i < lines.length && /^[-*+]\s+/.test(lines[i].trim())) {
+              const itemText = lines[i].trim().replace(/^[-*+]\s+/, '');
+              items.push(`<li style="margin:0 0 8px;font-size:${state.fontSize}px;line-height:${state.lineHeight};color:${ctx.text};letter-spacing:${state.letterSpacing}px;list-style:none;display:flex;align-items:flex-start;gap:9px;"><span style="display:inline-block;width:5px;height:5px;border-radius:50%;background:${accent};margin-top:${Math.round(state.fontSize * state.lineHeight * 0.42)}px;flex-shrink:0;"></span><span style="flex:1;">${renderInline(itemText, ctx)}</span></li>`);
+              i++;
+            }
+            out.push(`<ul style="margin:0 0 ${state.paraGap}px;padding:0;">${items.join('')}</ul>`);
+            continue;
+          }
+
+          // Ordered list
+          if (/^\d+\.\s+/.test(trimmed)) {
+            const items = [];
+            let numIdx = 1;
+            while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
+              const itemText = lines[i].trim().replace(/^\d+\.\s+/, '');
+              items.push(`<li style="margin:0 0 9px;font-size:${state.fontSize}px;line-height:${state.lineHeight};color:${ctx.text};letter-spacing:${state.letterSpacing}px;list-style:none;display:flex;align-items:flex-start;gap:9px;"><span style="display:inline-block;min-width:19px;height:19px;line-height:19px;text-align:center;border-radius:5px;background:${rgba(accent, 0.12)};color:${accent};font-size:11.5px;font-weight:700;margin-top:4px;flex-shrink:0;">${numIdx}</span><span style="flex:1;">${renderInline(itemText, ctx)}</span></li>`);
+              numIdx++;
+              i++;
+            }
+            out.push(`<ol style="margin:0 0 ${state.paraGap}px;padding:0;">${items.join('')}</ol>`);
+            continue;
+          }
+
+          // Standalone image line
+          if (/^!\[[^\]]*\]\([^)]+\)$/.test(trimmed)) {
+            out.push(renderInline(trimmed, ctx));
+            i++;
+            continue;
+          }
+
+          // Standard Paragraph (collect consecutive plain lines)
+          const pLines = [];
+          while (
+            i < lines.length &&
+            lines[i].trim() !== '' &&
+            !/^(#{1,3}\s|```|:::|>|[-*+]\s|\d+\.\s|(-{3,}|\*{3,}|_{3,})$)/.test(lines[i].trim())
+          ) {
+            pLines.push(lines[i].trim());
+            i++;
+          }
+          const paraContent = renderInline(pLines.join('<br/>'), ctx);
+          out.push(`<p style="margin:0 0 ${state.paraGap}px;font-size:${state.fontSize}px;line-height:${state.lineHeight};color:${ctx.text};letter-spacing:${state.letterSpacing}px;text-align:${textAlign};text-indent:${textIndent};">${paraContent}</p>`);
+        }
+
+        // Footnotes section
+        if (state.footnotes && ctx.links.length > 0) {
+          const fnItems = ctx.links.map((l, idx) => {
+            return `<p style="margin:0 0 6px;font-size:12px;line-height:1.6;color:${ctx.muted};word-break:break-all;"><strong style="color:${accent};">[${idx + 1}]</strong> ${escapeHtml(l.label)}：<span style="color:${ctx.muted};">${escapeHtml(l.url)}</span></p>`;
+          }).join('');
+          out.push(`<section style="margin:${state.paraGap + 14}px 0 ${state.paraGap}px;padding-top:14px;border-top:1px dashed rgba(15,23,42,0.14);"><section style="font-size:12px;font-weight:700;color:${ctx.heading};margin-bottom:8px;letter-spacing:0.6px;">参考资料 · REFERENCES</section>${fnItems}</section>`);
+        }
+
+        // Brand End Card
+        if (state.endCard) {
+          const accName = escapeHtml(state.author || '墨境编辑部');
+          const slogan = escapeHtml(state.endCardSlogan || '感谢阅读，欢迎点赞、在看与转发。');
+          out.push(`<section style="margin:${state.paraGap + 16}px 0 6px;padding:18px 18px;background:${ctx.cardBg};border-radius:12px;border:1px solid ${rgba(accent, 0.16)};text-align:center;"><section style="display:inline-block;width:28px;height:2.5px;background:${accent};border-radius:2px;margin-bottom:10px;"></section><section style="font-size:14px;font-weight:700;color:${ctx.heading};letter-spacing:0.6px;margin-bottom:6px;">${accName}</section><p style="margin:0;font-size:12.5px;line-height:1.7;color:${ctx.muted};">${slogan}</p></section>`);
+        }
+
+        return `<section style="font-family:${fontFamily};color:${ctx.text};line-height:${state.lineHeight};word-break:break-word;">${out.join('')}</section>`;
+      }
+
+      /* ========================
+         7. SMART ONE-CLICK AUTO-TYPESET ENGINE
+         ======================== */
+      function polishLineTypography(text) {
+        // Protect URLs and inline code spans from spacing/punctuation edits
+        const tokens = [];
+        let s = text.replace(/(`[^`]+`|https?:\/\/[^\s)）]+)/g, match => {
+          const key = `@@TOK${tokens.length}@@`;
+          tokens.push(match);
+          return key;
+        });
+        // Add space between CJK and Latin/Number
+        s = s.replace(/([\u4e00-\u9fa5])([A-Za-z0-9])/g, '$1 $2');
+        s = s.replace(/([A-Za-z0-9])([\u4e00-\u9fa5])/g, '$1 $2');
+        // Normalize half-width comma/semicolon directly adjacent to CJK
+        s = s.replace(/([\u4e00-\u9fa5]),\s*/g, '$1，');
+        s = s.replace(/([\u4e00-\u9fa5]);\s*/g, '$1；');
+        // Restore protected tokens
+        tokens.forEach((val, idx) => {
+          s = s.replace(`@@TOK${idx}@@`, val);
+        });
+        return s.replace(/[ \t]+$/g, '');
+      }
+
+      function splitLongParagraph(para) {
+        if (para.length < 150) return [para];
+        // Split at Chinese sentence endings while keeping punctuation attached
+        const sentences = para.match(/[^。！？!?]+[。！？!?]?/g);
+        if (!sentences || sentences.length < 3) return [para];
+        const chunks = [];
+        let buf = '';
+        sentences.forEach(seg => {
+          const s = seg.trim();
+          if (!s) return;
+          if (buf && (buf.length + s.length > 105)) {
+            chunks.push(buf);
+            buf = s;
+          } else {
+            buf += s;
+          }
+        });
+        if (buf) chunks.push(buf);
+        return chunks.length > 1 ? chunks : [para];
+      }
+
+      function autoTypesetText(raw) {
+        const stats = { headings: 0, cards: 0, lists: 0, splits: 0, extractedTitle: null };
+        const cleanRaw = (raw || '').replace(/\r\n/g, '\n').replace(/\u3000+/g, '').trim();
+        if (!cleanRaw) return { markdown: '', stats };
+
+        const rawLines = cleanRaw.split('\n');
+        const out = [];
+        let inCode = false;
+        let inCustomBlock = false;
+        let hasLeadAlready = /^:::lead\b/m.test(cleanRaw);
+        let seenFirstHeading = false;
+        let leadAssigned = hasLeadAlready;
+        let firstNonEmptyIdx = rawLines.findIndex(l => l.trim().length > 0);
+
+        for (let i = 0; i < rawLines.length; i++) {
+          const line = rawLines[i];
+          const trimmed = line.trim();
+
+          if (!trimmed) {
+            if (out.length && out[out.length - 1] !== '') out.push('');
+            continue;
+          }
+
+          // Preserve fenced code blocks verbatim
+          if (trimmed.startsWith('```')) {
+            inCode = !inCode;
+            out.push(trimmed);
+            continue;
+          }
+          if (inCode) {
+            out.push(line);
+            continue;
+          }
+
+          // Preserve existing custom blocks :::
+          if (/^:::(lead|quote|callout|timeline)/i.test(trimmed)) {
+            inCustomBlock = true;
+            out.push(trimmed);
+            continue;
+          }
+          if (trimmed === ':::') {
+            inCustomBlock = false;
+            out.push(':::');
+            continue;
+          }
+          if (inCustomBlock) {
+            out.push(polishLineTypography(trimmed));
+            continue;
+          }
+
+          // Preserve existing Markdown headings, tables, images, hr, blockquotes
+          if (/^(#{1,3}\s|>|\||!\[|(-{3,}|\*{3,}|_{3,})$)/.test(trimmed)) {
+            if (/^#{1,2}\s/.test(trimmed)) seenFirstHeading = true;
+            out.push(trimmed.startsWith('|') || trimmed.startsWith('![') ? trimmed : polishLineTypography(trimmed));
+            continue;
+          }
+
+          // Extract article title if first non-empty line is a standalone short title
+          if (
+            i === firstNonEmptyIdx &&
+            rawLines.length > 3 &&
+            trimmed.length >= 6 &&
+            trimmed.length <= 36 &&
+            !/[。；，,：:]$/.test(trimmed) &&
+            !/^([一二三四五六七八九十]+、|\d+[.、)）]|[-*+•·▪●◆])/.test(trimmed)
+          ) {
+            const nextNonEmpty = rawLines.slice(i + 1).findIndex(l => l.trim().length > 0);
+            if (nextNonEmpty !== -1) {
+              stats.extractedTitle = polishLineTypography(trimmed);
+              continue;
+            }
+          }
+
+          // Detect H2 headings: 一、 / 二、 / 第一部分 / 01 / Part 1
+          const h2Pattern = /^(?:([一二三四五六七八九十]{1,3}[、.．])|(第[一二三四五六七八九十0-9]+[章节部分步条][：:\s]?)|(0?[1-9][\s｜|／/]+)|(Part\s*\d+[：:\s]?))(.{2,34})$/i;
+          const h2Match = trimmed.match(h2Pattern);
+          if (h2Match && !/[。！？!?]$/.test(trimmed)) {
+            seenFirstHeading = true;
+            stats.headings++;
+            const cleanTitle = trimmed.replace(/^([一二三四五六七八九十]{1,3}[、.．]|0?[1-9][\s｜|／/]+)\s*/, '');
+            if (out.length && out[out.length - 1] !== '') out.push('');
+            out.push(`## ${polishLineTypography(cleanTitle)}`);
+            out.push('');
+            continue;
+          }
+
+          // Detect H3 subheadings: （一） / （1） / ① / 第一步：
+          const h3Pattern = /^(?:[（(][一二三四五六七八九十0-9]+[)）]|[①②③④⑤⑥⑦⑧⑨⑩])\s*(.{2,30})$/;
+          if (h3Pattern.test(trimmed) && !/[。！？!?]$/.test(trimmed)) {
+            stats.headings++;
+            if (out.length && out[out.length - 1] !== '') out.push('');
+            out.push(`### ${polishLineTypography(trimmed)}`);
+            out.push('');
+            continue;
+          }
+
+          // Detect bullet lists (• · ▪ ● ◆ — ✓ ✅ - * +)
+          const bulletMatch = trimmed.match(/^(?:[•·▪●◆✓✅—]|[-*+])\s*(.+)$/);
+          if (bulletMatch) {
+            stats.lists++;
+            let body = polishLineTypography(bulletMatch[1].trim());
+            // Auto-bold lead-in before colon if not already bolded
+            if (!body.includes('**')) {
+              body = body.replace(/^([^：:]{2,14})([：:])\s*/, '**$1**$2');
+            }
+            out.push(`- ${body}`);
+            continue;
+          }
+
+          // Detect ordered lists (1. / 1、 / 1）)
+          const numListMatch = trimmed.match(/^(\d+)[.、)）]\s*(.+)$/);
+          if (numListMatch) {
+            const bodyRaw = numListMatch[2].trim();
+            // If very short without period and surrounded by blank lines, treat as H3
+            const prevBlank = i === 0 || !rawLines[i - 1].trim();
+            const nextBlank = i === rawLines.length - 1 || !rawLines[i + 1].trim();
+            if (prevBlank && nextBlank && bodyRaw.length <= 24 && !/[。！？!?]$/.test(bodyRaw)) {
+              stats.headings++;
+              out.push(`### ${polishLineTypography(trimmed)}`);
+              out.push('');
+            } else {
+              stats.lists++;
+              let body = polishLineTypography(bodyRaw);
+              if (!body.includes('**')) {
+                body = body.replace(/^([^：:]{2,14})([：:])\s*/, '**$1**$2');
+              }
+              out.push(`${numListMatch[1]}. ${body}`);
+            }
+            continue;
+          }
+
+          // Detect Callout / Key takeaway lines
+          const calloutMatch = trimmed.match(/^(核心观点|划重点|总结|小结|结论|建议|提醒|注意|避坑指南|实操建议|Tips)[：:]\s*(.+)$/i);
+          if (calloutMatch) {
+            stats.cards++;
+            if (out.length && out[out.length - 1] !== '') out.push('');
+            out.push(`:::callout ${calloutMatch[1]}`);
+            out.push(polishLineTypography(calloutMatch[2].trim()));
+            out.push(':::');
+            out.push('');
+            continue;
+          }
+
+          // Detect standalone quoted aphorism -> :::quote
+          const quoteMatch = trimmed.match(/^[「“"]([^」”"]{8,78})[」”"]$/);
+          if (quoteMatch) {
+            stats.cards++;
+            if (out.length && out[out.length - 1] !== '') out.push('');
+            out.push(':::quote');
+            out.push(polishLineTypography(quoteMatch[1].trim()));
+            out.push(':::');
+            out.push('');
+            continue;
+          }
+
+          // Detect standalone short unpunctuated line between blank lines -> H2
+          const prevEmpty = i === 0 || !rawLines[i - 1].trim();
+          const nextEmpty = i === rawLines.length - 1 || !rawLines[i + 1].trim();
+          if (prevEmpty && nextEmpty && trimmed.length >= 4 && trimmed.length <= 22 && !/[。，,；;：:！？!?]$/.test(trimmed)) {
+            seenFirstHeading = true;
+            stats.headings++;
+            out.push(`## ${polishLineTypography(trimmed)}`);
+            out.push('');
+            continue;
+          }
+
+          // Opening intro paragraph before first heading -> :::lead
+          if (!seenFirstHeading && !leadAssigned && trimmed.length >= 25 && trimmed.length <= 150) {
+            leadAssigned = true;
+            stats.cards++;
+            out.push(':::lead');
+            out.push(polishLineTypography(trimmed));
+            out.push(':::');
+            out.push('');
+            continue;
+          }
+
+          // Standard paragraph (auto-split overly dense walls of text)
+          const polished = polishLineTypography(trimmed);
+          const parts = splitLongParagraph(polished);
+          if (parts.length > 1) stats.splits += parts.length - 1;
+          parts.forEach(p => {
+            out.push(p);
+            out.push('');
+          });
+        }
+
+        const resultMd = out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+        return { markdown: resultMd, stats };
+      }
+
+      /* ========================
+         8. DOM REFERENCES & RENDERING
+         ======================== */
+      const elEditor = document.getElementById('mdEditor');
+      const elTitle = document.getElementById('articleTitle');
+      const elAuthor = document.getElementById('articleAuthor');
+      const elPreviewTitle = document.getElementById('previewTitle');
+      const elPreviewAuthor = document.getElementById('previewAuthor');
+      const elNavAccount = document.getElementById('navAccountName');
+      const elRenderRoot = document.getElementById('wxRenderRoot');
+      const elStatChars = document.getElementById('statChars');
+      const elStatRead = document.getElementById('statRead');
+      const elDeviceFrame = document.getElementById('deviceFrame');
+      const elThemeGrid = document.getElementById('themeGrid');
+      const elSwatchRow = document.getElementById('swatchRow');
+      const elCustomColor = document.getElementById('customColorPicker');
+      const elAccentLabel = document.getElementById('accentHexLabel');
+      const elToast = document.getElementById('toast');
+
+      let toastTimer = null;
+      function showToast(msg) {
+        elToast.textContent = msg;
+        elToast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          elToast.classList.remove('show');
+        }, 2600);
+      }
+
+      function updateStats() {
+        const plain = (state.markdown || '')
+          .replace(/```[\s\S]*?```/g, '')
+          .replace(/:::[a-z]+.*|:::/gi, '')
+          .replace(/[#>*`~\-\[\]()|=]/g, '')
+          .replace(/\s+/g, '');
+        const count = plain.length;
+        elStatChars.textContent = count;
+        elStatRead.textContent = Math.max(1, Math.ceil(count / 380));
+      }
+
+      let currentCompiledHtml = '';
+
+      function renderAll() {
+        elPreviewTitle.textContent = state.title || '未命名公众号文章';
+        elPreviewAuthor.textContent = state.author || '原创作者';
+        elNavAccount.textContent = state.author || '公众号预览';
+
+        currentCompiledHtml = compileToWeChatHtml(state.markdown);
+        elRenderRoot.innerHTML = currentCompiledHtml;
+
+        elDeviceFrame.classList.toggle('wide-mode', !!state.wideMode);
+        elDeviceFrame.classList.toggle('dark-sim', !!state.darkSim);
+
+        updateStats();
+        syncControlsUI();
+        saveState();
+      }
+
+      function syncControlsUI() {
+        // Themes
+        document.querySelectorAll('.theme-card').forEach(card => {
+          card.classList.toggle('active', card.dataset.themeId === state.themeId);
+        });
+        // Swatches
+        document.querySelectorAll('.swatch-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.color.toLowerCase() === state.accent.toLowerCase());
+        });
+        elCustomColor.value = state.accent;
+        elAccentLabel.textContent = state.accent.toUpperCase();
+
+        // H2 styles
+        document.querySelectorAll('#h2StyleGrid .chip-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.h2 === state.h2Style);
+        });
+        // Fonts
+        document.querySelectorAll('#fontStyleGrid .chip-btn').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.font === state.font);
+        });
+
+        // Ranges
+        document.getElementById('rngFontSize').value = state.fontSize;
+        document.getElementById('valFontSize').textContent = state.fontSize + 'px';
+        document.getElementById('rngLineHeight').value = state.lineHeight;
+        document.getElementById('valLineHeight').textContent = Number(state.lineHeight).toFixed(2);
+        document.getElementById('rngLetterSpacing').value = state.letterSpacing;
+        document.getElementById('valLetterSpacing').textContent = Number(state.letterSpacing).toFixed(1) + 'px';
+        document.getElementById('rngParaGap').value = state.paraGap;
+        document.getElementById('valParaGap').textContent = state.paraGap + 'px';
+
+        // Switches
+        document.getElementById('chkJustify').checked = state.justify;
+        document.getElementById('chkIndent').checked = state.indent;
+        document.getElementById('chkFootnotes').checked = state.footnotes;
+        document.getElementById('chkImgStyle').checked = state.imgStyle;
+        document.getElementById('chkMacCode').checked = state.macCode;
+        document.getElementById('chkEndCard').checked = state.endCard;
+        document.getElementById('endCardSlogan').value = state.endCardSlogan;
+        document.getElementById('chkAutoOnPaste').checked = state.autoOnPaste;
+
+        // Top device buttons
+        document.getElementById('btnViewPhone').classList.toggle('active', !state.wideMode);
+        document.getElementById('btnViewWide').classList.toggle('active', state.wideMode);
+      }
+
+      /* ========================
+         9. BUILD STATIC UI LISTS
+         ======================== */
+      function buildThemeCards() {
+        elThemeGrid.innerHTML = THEMES.map(t => `
+          <button class="theme-card" data-theme-id="${t.id}" type="button">
+            <div class="theme-card-top">
+              <span class="theme-name">${t.name}</span>
+              <span class="theme-dots">
+                <span class="theme-dot" style="background:${t.accent};"></span>
+                <span class="theme-dot" style="background:${t.quoteBg};"></span>
+              </span>
+            </div>
+            <span class="theme-desc">${t.desc}</span>
+          </button>
+        `).join('');
+
+        elThemeGrid.addEventListener('click', e => {
+          const card = e.target.closest('.theme-card');
+          if (!card) return;
+          const theme = THEMES.find(t => t.id === card.dataset.themeId);
+          if (!theme) return;
+          state.themeId = theme.id;
+          state.accent = theme.accent;
+          state.h2Style = theme.h2Style;
+          state.font = theme.font;
+          renderAll();
+          showToast(`已切换「${theme.name}」主题`);
+        });
+      }
+
+      function buildSwatches() {
+        const picker = elSwatchRow.querySelector('.color-picker-wrap');
+        SWATCHES.forEach(hex => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'swatch-btn';
+          btn.dataset.color = hex;
+          btn.style.background = hex;
+          btn.title = hex;
+          btn.addEventListener('click', () => {
+            state.accent = hex;
+            renderAll();
+          });
+          elSwatchRow.insertBefore(btn, picker);
+        });
+      }
+
+      function buildSnippetsModal() {
+        const grid = document.getElementById('snippetsGrid');
+        grid.innerHTML = SNIPPETS.map((s, idx) => `
+          <button class="snippet-card" data-snippet-idx="${idx}" type="button">
+            <div class="snippet-title"><span>${s.icon}</span><span>${s.title}</span></div>
+            <div class="snippet-desc">${s.desc}</div>
+          </button>
+        `).join('');
+
+        grid.addEventListener('click', e => {
+          const card = e.target.closest('.snippet-card');
+          if (!card) return;
+          const snip = SNIPPETS[Number(card.dataset.snippetIdx)];
+          if (!snip) return;
+          insertAtCursor(snip.code);
+          document.getElementById('snippetsModal').classList.remove('open');
+          showToast(`已插入「${snip.title}」`);
+        });
+      }
+
+      function insertAtCursor(snippet, wrapPrefix, wrapSuffix) {
+        const start = elEditor.selectionStart;
+        const end = elEditor.selectionEnd;
+        const val = elEditor.value;
+        const selected = val.slice(start, end);
+
+        let insertText = snippet;
+        let newCursorPos = start + snippet.length;
+
+        if (wrapPrefix !== undefined) {
+          const inner = selected || snippet;
+          insertText = wrapPrefix + inner + (wrapSuffix || '');
+          newCursorPos = start + wrapPrefix.length + inner.length;
+        }
+
+        elEditor.value = val.slice(0, start) + insertText + val.slice(end);
+        state.markdown = elEditor.value;
+        elEditor.focus();
+        elEditor.setSelectionRange(newCursorPos, newCursorPos);
+        renderAll();
+      }
+
+      /* ========================
+         10. WECHAT COPY & EXPORT
+         ======================== */
+      async function copyRichToWeChat() {
+        const html = currentCompiledHtml;
+        const plainText = elRenderRoot.innerText || state.markdown;
+
+        // Method 1: Modern ClipboardItem API (best for WeChat MP Rich Paste)
+        try {
+          if (navigator.clipboard && window.ClipboardItem) {
+            const htmlBlob = new Blob([html], { type: 'text/html' });
+            const textBlob = new Blob([plainText], { type: 'text/plain' });
+            await navigator.clipboard.write([
+              new ClipboardItem({ 'text/html': htmlBlob, 'text/plain': textBlob })
+            ]);
+            showToast('✓ 已复制！请直接到微信公众号后台粘贴 (Cmd/Ctrl+V)');
+            return;
+          }
+        } catch (err) {
+          // Fall through to execCommand fallback
+        }
+
+        // Method 2: execCommand('copy') fallback (works in sandboxed iframes)
+        try {
+          const temp = document.createElement('div');
+          temp.setAttribute('contenteditable', 'true');
+          temp.style.position = 'fixed';
+          temp.style.left = '-9999px';
+          temp.style.top = '0';
+          temp.style.opacity = '0';
+          temp.innerHTML = html;
+          document.body.appendChild(temp);
+
+          const range = document.createRange();
+          range.selectNodeContents(temp);
+          const sel = window.getSelection();
+          sel.removeAllRanges();
+          sel.addRange(range);
+
+          const ok = document.execCommand('copy');
+          sel.removeAllRanges();
+          document.body.removeChild(temp);
+
+          if (ok) {
+            showToast('✓ 已复制带样式正文！去公众号后台直接粘贴即可');
+          } else {
+            showToast('复制受浏览器限制，请尝试「导出 → 复制纯 HTML 源码」');
+          }
+        } catch (e) {
+          showToast('复制失败，请尝试导出 HTML 文件');
+        }
+      }
+
+      async function copyPlainText(text, successMsg) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            showToast(successMsg);
+            return;
+          }
+        } catch (e) {
+          // Fallback
+        }
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast(successMsg);
+      }
+
+      function triggerDownload(filename, content, mime) {
+        const blob = new Blob([content], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+
+      /* ========================
+         11. EVENT LISTENERS
+         ======================== */
+      function bindEvents() {
+        elEditor.addEventListener('input', () => {
+          state.markdown = elEditor.value;
+          renderAll();
+        });
+
+        elTitle.addEventListener('input', () => {
+          state.title = elTitle.value;
+          renderAll();
+        });
+
+        elAuthor.addEventListener('input', () => {
+          state.author = elAuthor.value;
+          renderAll();
+        });
+
+        // Toolbar buttons
+        document.querySelectorAll('.tool-btn[data-md]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const act = btn.dataset.md;
+            if (act === 'h1') insertAtCursor('\n# 一级标题\n');
+            else if (act === 'h2') insertAtCursor('\n## 二级标题\n');
+            else if (act === 'h3') insertAtCursor('\n### 三级标题\n');
+            else if (act === 'bold') insertAtCursor('加粗文字', '**', '**');
+            else if (act === 'italic') insertAtCursor('斜体文字', '*', '*');
+            else if (act === 'highlight') insertAtCursor('高亮重点', '==', '==');
+            else if (act === 'quote') insertAtCursor('\n> 在这里输入引用内容\n');
+            else if (act === 'code') insertAtCursor('\n```javascript\nconsole.log("Hello InkPress");\n```\n');
+            else if (act === 'list') insertAtCursor('\n- 列表项一\n- 列表项二\n');
+            else if (act === 'table') insertAtCursor('\n| 栏目一 | 栏目二 |\n| :--- | :--- |\n| 内容 A | 内容 B |\n');
+            else if (act === 'hr') insertAtCursor('\n---\n');
+          });
+        });
+
+        // Smart One-Click Auto-Typeset & Undo
+        let lastFormatSnapshot = null;
+        const btnUndoFormat = document.getElementById('btnUndoFormat');
+
+        function runAutoTypeset(sourceLabel) {
+          const rawText = elEditor.value;
+          if (!rawText.trim()) {
+            showToast('请先粘贴或输入文字内容');
+            return;
+          }
+          lastFormatSnapshot = { markdown: rawText, title: state.title };
+          btnUndoFormat.disabled = false;
+
+          const { markdown, stats } = autoTypesetText(rawText);
+          state.markdown = markdown;
+          elEditor.value = markdown;
+          if (stats.extractedTitle) {
+            state.title = stats.extractedTitle;
+            elTitle.value = state.title;
+          }
+          renderAll();
+
+          const notes = [];
+          if (stats.extractedTitle) notes.push('提取标题');
+          if (stats.headings) notes.push(`${stats.headings} 处标题`);
+          if (stats.cards) notes.push(`${stats.cards} 个卡片`);
+          if (stats.lists) notes.push(`${stats.lists} 条清单`);
+          if (stats.splits) notes.push('长段拆行');
+          const detail = notes.length ? `：${notes.join(' · ')}` : '：已规范中英文空格与段落节奏';
+          showToast(`✨ ${sourceLabel || '自动排版完成'}${detail}`);
+        }
+
+        document.getElementById('btnAutoFormat').addEventListener('click', () => {
+          runAutoTypeset('一键自动排版完成');
+        });
+
+        btnUndoFormat.addEventListener('click', () => {
+          if (!lastFormatSnapshot) return;
+          state.markdown = lastFormatSnapshot.markdown;
+          state.title = lastFormatSnapshot.title;
+          elEditor.value = state.markdown;
+          elTitle.value = state.title;
+          lastFormatSnapshot = null;
+          btnUndoFormat.disabled = true;
+          renderAll();
+          showToast('已撤销自动排版，还原为原始文字');
+        });
+
+        document.getElementById('chkAutoOnPaste').addEventListener('change', e => {
+          state.autoOnPaste = e.target.checked;
+          saveState();
+          showToast(state.autoOnPaste ? '已开启：粘贴纯文本时自动排版' : '已关闭：粘贴时保留原样');
+        });
+
+        // Auto-typeset on pasting raw plain text
+        elEditor.addEventListener('paste', e => {
+          if (!state.autoOnPaste) return;
+          const pasted = (e.clipboardData || window.clipboardData)?.getData('text/plain') || '';
+          const looksLikeRaw = pasted.trim().length >= 45 && !/^#{1,3}\s/m.test(pasted) && !/^:::/m.test(pasted);
+          if (!looksLikeRaw) return;
+          setTimeout(() => {
+            runAutoTypeset('粘贴内容已自动排版（可点「撤销」还原）');
+          }, 20);
+        });
+
+        // Samples
+        document.querySelectorAll('.mini-link[data-sample]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const s = SAMPLES[btn.dataset.sample];
+            if (!s) return;
+            state.title = s.title;
+            state.author = s.author;
+            state.markdown = s.content;
+            elTitle.value = state.title;
+            elAuthor.value = state.author;
+            elEditor.value = state.markdown;
+            renderAll();
+            showToast(`已载入「${btn.textContent}」示例`);
+          });
+        });
+
+        // Clear doc
+        document.getElementById('btnClearDoc').addEventListener('click', () => {
+          state.markdown = '';
+          elEditor.value = '';
+          renderAll();
+          elEditor.focus();
+          showToast('画布已清空，开始你的创作吧');
+        });
+
+        // Device view & Dark sim
+        document.getElementById('btnViewPhone').addEventListener('click', () => {
+          state.wideMode = false;
+          renderAll();
+        });
+        document.getElementById('btnViewWide').addEventListener('click', () => {
+          state.wideMode = true;
+          renderAll();
+        });
+        document.getElementById('btnDarkSim').addEventListener('click', () => {
+          state.darkSim = !state.darkSim;
+          renderAll();
+          showToast(state.darkSim ? '已开启微信深色模式模拟' : '已切回浅色阅读模式');
+        });
+
+        // Custom color
+        elCustomColor.addEventListener('input', () => {
+          state.accent = elCustomColor.value;
+          renderAll();
+        });
+
+        // H2 Style
+        document.getElementById('h2StyleGrid').addEventListener('click', e => {
+          const btn = e.target.closest('.chip-btn');
+          if (!btn) return;
+          state.h2Style = btn.dataset.h2;
+          renderAll();
+        });
+
+        // Font Style
+        document.getElementById('fontStyleGrid').addEventListener('click', e => {
+          const btn = e.target.closest('.chip-btn');
+          if (!btn) return;
+          state.font = btn.dataset.font;
+          renderAll();
+        });
+
+        // Sliders
+        document.getElementById('rngFontSize').addEventListener('input', e => {
+          state.fontSize = Number(e.target.value);
+          renderAll();
+        });
+        document.getElementById('rngLineHeight').addEventListener('input', e => {
+          state.lineHeight = Number(e.target.value);
+          renderAll();
+        });
+        document.getElementById('rngLetterSpacing').addEventListener('input', e => {
+          state.letterSpacing = Number(e.target.value);
+          renderAll();
+        });
+        document.getElementById('rngParaGap').addEventListener('input', e => {
+          state.paraGap = Number(e.target.value);
+          renderAll();
+        });
+
+        // Switches
+        document.getElementById('chkJustify').addEventListener('change', e => { state.justify = e.target.checked; renderAll(); });
+        document.getElementById('chkIndent').addEventListener('change', e => { state.indent = e.target.checked; renderAll(); });
+        document.getElementById('chkFootnotes').addEventListener('change', e => { state.footnotes = e.target.checked; renderAll(); });
+        document.getElementById('chkImgStyle').addEventListener('change', e => { state.imgStyle = e.target.checked; renderAll(); });
+        document.getElementById('chkMacCode').addEventListener('change', e => { state.macCode = e.target.checked; renderAll(); });
+        document.getElementById('chkEndCard').addEventListener('change', e => { state.endCard = e.target.checked; renderAll(); });
+        document.getElementById('endCardSlogan').addEventListener('input', e => { state.endCardSlogan = e.target.value; renderAll(); });
+
+        // Copy to WeChat
+        document.getElementById('btnCopyWechat').addEventListener('click', copyRichToWeChat);
+
+        // Export dropdown
+        const exportMenu = document.getElementById('exportDropdown');
+        document.getElementById('btnExportMenu').addEventListener('click', e => {
+          e.stopPropagation();
+          exportMenu.classList.toggle('open');
+        });
+        document.addEventListener('click', () => exportMenu.classList.remove('open'));
+
+        document.getElementById('actCopyHtml').addEventListener('click', () => {
+          copyPlainText(currentCompiledHtml, '✓ 已复制公众号内联 HTML 源码');
+        });
+
+        document.getElementById('actDownloadHtml').addEventListener('click', () => {
+          const fullDoc = `<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escapeHtml(state.title)}</title></head><body style="max-width:677px;margin:0 auto;padding:24px 18px;background:#fff;">${currentCompiledHtml}</body></html>`;
+          triggerDownload(`${state.title || 'wechat-article'}.html`, fullDoc, 'text/html;charset=utf-8');
+          showToast('已下载完整 HTML 排版文件');
+        });
+
+        document.getElementById('actDownloadMd').addEventListener('click', () => {
+          triggerDownload(`${state.title || 'wechat-article'}.md`, state.markdown, 'text/markdown;charset=utf-8');
+          showToast('已下载 Markdown 原稿');
+        });
+
+        // Local Image Upload
+        const hiddenImg = document.getElementById('hiddenImageInput');
+        document.getElementById('actUploadImage').addEventListener('click', () => {
+          hiddenImg.click();
+        });
+        hiddenImg.addEventListener('change', e => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = ev => {
+            const alt = file.name.replace(/\.[^.]+$/, '');
+            insertAtCursor(`\n![${alt}](${ev.target.result})\n`);
+            showToast('已插入本地图片预览');
+          };
+          reader.readAsDataURL(file);
+          hiddenImg.value = '';
+        });
+
+        // Snippets Modal
+        const modal = document.getElementById('snippetsModal');
+        document.getElementById('btnOpenSnippets').addEventListener('click', () => modal.classList.add('open'));
+        document.getElementById('btnCloseSnippets').addEventListener('click', () => modal.classList.remove('open'));
+        modal.addEventListener('click', e => {
+          if (e.target === modal) modal.classList.remove('open');
+        });
+
+        // Mobile tabs
+        document.querySelectorAll('[data-mobile-pane]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const target = btn.dataset.mobilePane;
+            document.querySelectorAll('[data-mobile-pane]').forEach(b => b.classList.toggle('active', b === btn));
+            document.getElementById('paneEditor').classList.toggle('mobile-active', target === 'editor');
+            document.getElementById('panePreview').classList.toggle('mobile-active', target === 'preview');
+            document.getElementById('paneInspector').classList.toggle('mobile-active', target === 'inspector');
+          });
+        });
+      }
+
+      /* ========================
+         12. INIT
+         ======================== */
+      function init() {
+        loadState();
+        buildThemeCards();
+        buildSwatches();
+        buildSnippetsModal();
+
+        elTitle.value = state.title;
+        elAuthor.value = state.author;
+        elEditor.value = state.markdown;
+
+        const now = new Date();
+        document.getElementById('previewDate').textContent = `${now.getMonth() + 1}月${now.getDate()}日`;
+
+        bindEvents();
+        renderAll();
+      }
+
+      init();
+    })();
+  </script>
+</body>
+</html>
